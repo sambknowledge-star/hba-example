@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hiba Collection | Handmade Crochet</title>
+    <meta
+      name="description"
+      content="Hiba Collection offers handmade crochet pieces with a heartfelt, cozy touch."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-shell">
+        <a href="#hero" class="brand">Hiba Collection</a>
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a href="#shop-collection">Shop Collection</a>
+        </nav>
+        <a href="#shop-collection" class="nav-cta">Shop Now</a>
+        <button class="cart-toggle" id="cartToggle" aria-label="Open cart">
+          Cart <span class="cart-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="hero">
+      <section class="hero section">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="hero-brandmark">Hiba Collection</span>
+            <p class="eyebrow">Handmade with love</p>
+            <h1>Stitched by Hand, Made for the Heart</h1>
+            <p class="hero-text">
+              Discover cozy, one-of-a-kind crochet pieces made with care, color, and a personal touch.
+            </p>
+            <div class="cta-group">
+              <a class="btn btn-primary" href="#shop-collection">Shop Collection</a>
+              <a class="btn btn-secondary" href="https://www.instagram.com/hiba.collection2024/" target="_blank" rel="noopener noreferrer">Follow Us</a>
+            </div>
+          </div>
+          <div class="hero-slider-wrap">
+            <div class="hot-selling-slider" id="hotSellingSlider">
+              <button class="slider-control prev" type="button" id="hotPrev" aria-label="Previous image">‹</button>
+              <div class="slider-track">
+                <div class="slide active"><img src="images/slide1.jpeg" alt="Hiba Collection crochet item 1" /></div>
+                <div class="slide"><img src="images/slide2.jpeg" alt="Hiba Collection crochet item 2" /></div>
+                <div class="slide"><img src="images/slide3.jpeg" alt="Hiba Collection crochet item 3" /></div>
+                <div class="slide"><img src="images/slide4.jpg" alt="Lily Lamp product" /></div>
+              </div>
+              <button class="slider-control next" type="button" id="hotNext" aria-label="Next image">›</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section sales-section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Exclusive offers</p>
+            <h2>Limited-time discounts</h2>
+          </div>
+          <div class="sales-grid" id="salesContainer"></div>
+        </div>
+      </section>
+
+      <section id="shop-collection" class="section products">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Shop collection</p>
+            <h2>Browse Our Handmade Pieces</h2>
+          </div>
+
+          <label class="search-shell" for="productSearch">
+            <span class="search-label">Search</span>
+            <input id="productSearch" type="search" placeholder="Search bags, baskets, accessories..." />
+          </label>
+
+          <div class="category-filter" id="categoryFilter" aria-label="Browse by category">
+            <button class="category-pill active" type="button" data-category="">All</button>
+            <button class="category-pill" type="button" data-category="Cardigans & Tops">Cardigans & Tops</button>
+            <button class="category-pill" type="button" data-category="Bags">Bags</button>
+            <button class="category-pill" type="button" data-category="Home Décor">Home Décor</button>
+            <button class="category-pill" type="button" data-category="Hair Accessories">Hair Accessories</button>
+            <button class="category-pill" type="button" data-category="Keychains & Charms">Keychains & Charms</button>
+            <button class="category-pill" type="button" data-category="Plushies & Amigurumi">Plushies & Amigurumi</button>
+            <button class="category-pill" type="button" data-category="Jewelry">Jewelry</button>
+            <button class="category-pill" type="button" data-category="Bouquets & Gifts">Bouquets & Gifts</button>
+            <button class="category-pill" type="button" data-category="Seasonal Collection">Seasonal Collection</button>
+            <button class="category-pill" type="button" data-category="Custom Orders">Custom Orders</button>
+          </div>
+
+          <div class="product-grid" id="productGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal product-modal" id="productModal" aria-hidden="true">
+      <div class="modal-card product-modal-card" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+        <button class="modal-close product-modal-close" type="button" aria-label="Close product view">×</button>
+        <div class="product-modal-grid">
+          <div class="product-gallery">
+            <div class="product-gallery-main">
+              <img id="productModalImage" src="images/placeholder.png" alt="Product preview" />
+            </div>
+            <div class="product-gallery-thumbs" id="productModalThumbs"></div>
+          </div>
+          <div class="product-modal-details">
+            <h3 id="productModalTitle">Product name</h3>
+            <p class="price" id="productModalPrice">Rs 0</p>
+            <p class="product-details" id="productModalCategory"></p>
+            <div class="product-modal-selectors" id="productModalSelectors"></div>
+            <div class="product-modal-meta" id="productModalMeta"></div>
+            <button class="btn btn-primary" id="productModalAddToCart" type="button">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-tray" id="cartTray" aria-label="Shopping cart">
+      <div class="cart-head">
+        <div>
+          <p class="eyebrow">Cart</p>
+          <h3>Your order tray</h3>
+        </div>
+        <button class="btn close-cart" id="closeCart" aria-label="Close cart">×</button>
+      </div>
+      <div class="cart-status">
+        <p class="cart-empty">Your cart is empty. Add a crochet item to get started.</p>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <strong id="cartSubtotal">Rs 0</strong>
+        </div>
+        <div class="summary-row">
+          <span>Delivery</span>
+          <strong>Rs 120</strong>
+        </div>
+        <div class="summary-row total-row">
+          <span>Total</span>
+          <strong id="cartTotal">Rs 0</strong>
+        </div>
+      </div>
+      <button class="btn btn-primary proceed-checkout" id="proceedToCheckout" type="button" disabled>Proceed to Checkout</button>
+    </aside>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h3>Hiba Collection</h3>
+          <p>Handmade crochet pieces made to bring comfort, charm, and personality into daily life.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#shop-collection">Shop Collection</a></li>
+            <li><a href="#" id="care-link">Care Instructions</a></li>
+            <li><a href="#" id="footerLogin">Login</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="copyright">© <span class="year"></span> Hiba Collection. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal" id="careModal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="care-title">
+        <button class="modal-close" aria-label="Close care guide">×</button>
+        <h3 id="care-title">How to Wash & Care for Your Crochet</h3>
+        <p>Hand wash gently in cool water with mild soap. Lay flat to dry and avoid wringing. Store in a dry place away from direct sunlight to preserve softness and color.</p>
+      </div>
+    </div>
+
+
+    <!-- Login / Admin UI -->
+    <button class="login-fab" id="loginFab" aria-label="Login">Login</button>
+
+    <div class="modal" id="loginModal" aria-hidden="true">
+      <div class="modal-card modal-small" role="dialog" aria-modal="true" aria-labelledby="login-title">
+        <button class="modal-close" id="closeLogin">×</button>
+        <h3 id="login-title">Login</h3>
+        <form id="loginForm">
+          <label>Username or ID<input id="loginId" type="text" placeholder="Enter user id" required /></label>
+          <label>Password<input id="loginPass" type="password" placeholder="Enter password" required /></label>
+          <div id="loginError" class="login-error" aria-live="polite" role="status" style="display:none;"></div>
+          <div style="display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem;">
+            <button class="btn btn-secondary" type="button" id="cancelLogin">Cancel</button>
+            <button class="btn btn-primary" type="submit">Login</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" id="adminModal" aria-hidden="true">
+      <div class="modal-card admin-card" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+        <button class="modal-close" id="closeAdmin">×</button>
+        <h3 id="admin-title">Admin Dashboard</h3>
+
+        <section class="admin-section">
+          <form id="productForm" class="custom-form">
+            <input type="hidden" id="productId" />
+            <label>Product name<input id="productName" required /></label>
+            <label>Price (numeric)<input id="productPrice" type="number" min="0" value="0" required /></label>
+            <label>Category<select id="productCategory"><option value="">Select a category</option><option>Cardigans & Tops</option><option>Bags</option><option>Home Décor</option><option>Hair Accessories</option><option>Keychains & Charms</option><option>Plushies & Amigurumi</option><option>Jewelry</option><option>Bouquets & Gifts</option><option>Seasonal Collection</option><option>Custom Orders</option></select></label>
+            <label>Colors (comma separated)<input id="productColors" placeholder="e.g. Red,Blue,Green" /></label>
+            <label>Sizes (comma separated)<input id="productSizes" placeholder="e.g. S,M,L" /></label>
+            <label>Size prices (e.g. S:1200,M:1400,L:1600)<input id="productSizePrices" placeholder="S:1200,M:1400,L:1600" /></label>
+            <label>Phone model options (optional, comma separated)<input id="productPhoneModels" placeholder="iPhone 13, Samsung A12, Pixel 6" /></label>
+            <label>Pattern/Design options (comma separated)<input id="productPatterns" placeholder="Floral,Minimal,Boho" /></label>
+            <label>Personalization label (optional)<input id="productPersonalizationLabel" placeholder="Enter name, initials, custom text" /></label>
+            <label>Processing time (optional)<input id="productProcessingTime" placeholder="7 to 10 days" /></label>
+            <label>Delivery time (optional)<input id="productDeliveryTime" placeholder="3 to 5 working days" /></label>
+            <label>Images<input id="productImages" type="file" accept="image/*" multiple /></label>
+            <div style="display:flex;gap:.5rem;justify-content:flex-end;">
+              <button class="btn btn-secondary" id="resetProduct" type="button">Reset</button>
+              <button class="btn btn-primary" id="saveProduct" type="submit">Save Product</button>
+            </div>
+          </form>
+
+          <div style="margin-top:1rem">
+            <h4>Products</h4>
+            <div id="adminProductList"></div>
+          </div>
+
+          <div style="margin-top:1rem">
+            <h4>Start a Discount</h4>
+            <form id="saleForm" class="custom-form">
+              <input type="hidden" id="saleId" />
+              <label>Sale name<input id="saleName" required /></label>
+              <label>Description<textarea id="saleDescription" rows="3" placeholder="Weekend special, festive offer, etc."></textarea></label>
+              <label>Choose a product<select id="saleProductSelect"></select></label>
+              <label>Product name<input id="saleItemName" placeholder="Optional custom item name" /></label>
+              <label>Original price<input id="saleOriginalPrice" type="number" min="0" value="0" required /></label>
+              <label>Sale price<input id="saleDiscountedPrice" type="number" min="0" value="0" required /></label>
+              <button class="btn btn-secondary" id="addSaleItemBtn" type="button">Add to sale</button>
+              <div id="saleItemsList" class="sale-items-list"></div>
+              <div style="display:flex;gap:.5rem;justify-content:flex-end;">
+                <button class="btn btn-secondary" id="resetSale" type="button">Reset</button>
+                <button class="btn btn-primary" id="saveSale" type="submit">Save Discount</button>
+              </div>
+            </form>
+            <div style="margin-top:1rem">
+              <h4>Active Discounts</h4>
+              <div id="saleList"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crotchetion Storefront & Admin</title>
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #2c3e50; }
+        .section { background: #fff; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        form input, form button { display: block; width: 100%; margin-bottom: 10px; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        form button { background: #27ae60; color: white; border: none; font-weight: bold; cursor: pointer; }
+        form button:hover { background: #219653; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+        .product-card { background: #fff; border: 1px solid #e0e0e0; padding: 15px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
+        .product-card h3 { margin: 0 0 10px 0; font-size: 1.1rem; }
+        .price { color: #e74c3c; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>Crotchetion Admin & Storefront</h1>
+
+    <!-- Admin Panel to Add Products -->
+    <div class="section">
+        <h2>Admin: Add New Product</h2>
+        <form id="productForm">
+            <input type="text" id="productName" placeholder="Product Name" required>
+            <input type="number" id="productPrice" placeholder="Price (e.g. 25.00)" required>
+            <input type="text" id="productCategory" placeholder="Category (e.g. Tops, Amigurumi)" required>
+            <input type="text" id="productColors" placeholder="Colors (comma separated)" required>
+            <input type="text" id="productSizes" placeholder="Sizes (e.g. S, M, L)" required>
+            <input type="text" id="productImage" placeholder="Image URL" required>
+            <button type="submit" id="submitBtn">Save and Sync Product</button>
+        </form>
+    </div>
+
+    <!-- Storefront Product Catalog -->
+    <div class="section">
+        <h2>Catalog</h2>
+        <div id="productGrid" class="product-grid">
+            <p>Loading products from cloud...</p>
+        </div>
+    </div>
+
+    <script>
+        // Your SheetDB API Endpoint
+        const SHEETDB_API = 'https://sheetdb.io/api/v1/fu34povcv1thc';
+        const STORAGE_KEY = 'crotchet_products_v1';
+
+        // Load Products on Startup
+        async function loadProducts() {
+            const grid = document.getElementById('productGrid');
+            
+            try {
+                // Fetch live from SheetDB
+                const response = await fetch(SHEETDB_API);
+                const data = await response.json();
+                
+                // Filter rows matching itemType = product
+                const products = Array.isArray(data) ? data.filter(item => item.itemType === 'product') : [];
+                
+                // Save backup cache to localStorage
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+                
+                renderProducts(products);
+            } catch (error) {
+                console.error('Failed to fetch from cloud, loading local fallback:', error);
+                
+                // Fallback to local storage if offline
+                const cachedProducts = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+                renderProducts(cachedProducts);
+            }
+        }
+
+        // Render Product Cards into HTML Grid
+        function renderProducts(products) {
+            const grid = document.getElementById('productGrid');
+            
+            if (products.length === 0) {
+                grid.innerHTML = '<p>No products available right now.</p>';
+                return;
+            }
+
+            grid.innerHTML = products.map(p => `
+                <div class="product-card">
+                    <img src="${p.images || ''}" alt="${p.name}" style="width:100%; height:140px; object-fit:cover; border-radius:4px; margin-bottom:8px;">
+                    <h3>${escapeHtml(p.name)}</h3>
+                    <p class="price">$${p.price}</p>
+                    <p style="font-size:0.85rem; color:#666;">Category: ${escapeHtml(p.category)}</p>
+                </div>
+            `).join('');
+        }
+
+        // Handle Form Submission and Cloud Sync
+        document.getElementById('productForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.textContent = 'Syncing...';
+            btn.disabled = true;
+
+            const newProduct = {
+                id: 'prod_' + Date.now(),
+                itemType: 'product',
+                name: document.getElementById('productName').value,
+                price: document.getElementById('productPrice').value,
+                category: document.getElementById('productCategory').value,
+                colors: document.getElementById('productColors').value,
+                sizes: document.getElementById('productSizes').value,
+                images: document.getElementById('productImage').value
+            };
+
+            try {
+                // Send POST request to SheetDB cloud database
+                const response = await fetch(SHEETDB_API, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ data: newProduct })
+                });
+
+                if (response.ok) {
+                    // Update local storage cache immediately
+                    let localProducts = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+                    localProducts.push(newProduct);
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(localProducts));
+
+                    alert('Product saved and synchronized to cloud successfully!');
+                    document.getElementById('productForm').reset();
+                    loadProducts(); // Refresh storefront view
+                } else {
+                    alert('Error saving product to cloud database.');
+                }
+            } catch (error) {
+                console.error('Submission network error:', error);
+                alert('Network error. Check your connection.');
+            } finally {
+                btn.textContent = 'Save and Sync Product';
+                btn.disabled = false;
+            }
+        });
+
+        // Helper to avoid HTML injection issues
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+
+        // Initial trigger
+        window.addEventListener('DOMContentLoaded', loadProducts);
+    </script>
+</body>
+</html>

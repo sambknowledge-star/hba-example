@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hiba Collection Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-shell">
+        <a href="index.html" class="brand">Hiba Collection</a>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container">
+        <h2>Hiba Collection Dashboard</h2>
+        <p>Manage products: add, edit, or remove items. Changes will update the main site.</p>
+
+        <section class="admin-manage">
+          <form id="adminProductForm" class="custom-form">
+            <input type="hidden" id="adminProductId" />
+            <label>Product name<input id="adminProductName" required /></label>
+            <label>Price<input id="adminProductPrice" type="number" min="0" value="0" required /></label>
+            <label>Category<select id="adminProductCategory"><option value="">Select a category</option><option>Cardigans & Tops</option><option>Bags</option><option>Home Décor</option><option>Hair Accessories</option><option>Keychains & Charms</option><option>Plushies & Amigurumi</option><option>Jewelry</option><option>Bouquets & Gifts</option><option>Seasonal Collection</option><option>Custom Orders</option></select></label>
+            <label>Colors (comma separated)<input id="adminProductColors" placeholder="Red,Blue" /></label>
+            <label>Sizes (comma separated)<input id="adminProductSizes" placeholder="S,M,L" /></label>
+            <label>Size prices (e.g. S:1200,M:1400,L:1600)<input id="adminProductSizePrices" placeholder="S:1200,M:1400,L:1600" /></label>
+            <label>Phone model options (optional, comma separated)<input id="adminProductPhoneModels" placeholder="iPhone 13, Samsung A12, Pixel 6" /></label>
+            <label>Pattern/Design options (comma separated)<input id="adminProductPatterns" placeholder="Floral,Minimal,Boho" /></label>
+            <label>Personalization label (optional)<input id="adminProductPersonalizationLabel" placeholder="Enter name, initials, custom text" /></label>
+            <label>Processing time (optional)<input id="adminProductProcessingTime" placeholder="7 to 10 days" /></label>
+            <label>Delivery time (optional)<input id="adminProductDeliveryTime" placeholder="3 to 5 working days" /></label>
+            <label>Images<input id="adminProductImages" type="file" accept="image/*" multiple /></label>
+            <div style="display:flex;gap:.5rem;justify-content:flex-end;">
+              <button class="btn btn-secondary" id="adminReset" type="button">Reset</button>
+              <button class="btn btn-primary" id="adminSave" type="submit">Save</button>
+            </div>
+          </form>
+
+          <div style="margin-top:1rem">
+            <h3>Products</h3>
+            <div id="adminProductsList"></div>
+          </div>
+
+          <div style="margin-top:1rem">
+            <h3>Start a Discount</h3>
+            <form id="adminSaleForm" class="custom-form">
+              <input type="hidden" id="adminSaleId" />
+              <label>Sale name<input id="adminSaleName" required /></label>
+              <label>Description<textarea id="adminSaleDescription" rows="3" placeholder="Weekend special, festive offer, etc."></textarea></label>
+              <label>Choose a product<select id="adminSaleProductSelect"></select></label>
+              <label>Product name<input id="adminSaleItemName" placeholder="Optional custom item name" /></label>
+              <label>Original price<input id="adminSaleOriginalPrice" type="number" min="0" value="0" required /></label>
+              <label>Sale price<input id="adminSaleDiscountedPrice" type="number" min="0" value="0" required /></label>
+              <button class="btn btn-secondary" id="adminAddSaleItemBtn" type="button">Add to sale</button>
+              <div id="adminSaleItemsList" class="sale-items-list"></div>
+              <div style="display:flex;gap:.5rem;justify-content:flex-end;">
+                <button class="btn btn-secondary" id="adminResetSale" type="button">Reset</button>
+                <button class="btn btn-primary" id="adminSaveSale" type="submit">Save Discount</button>
+              </div>
+            </form>
+            <div style="margin-top:1rem">
+              <h4>Active Discounts</h4>
+              <div id="adminSaleList"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="admin.js"></script>
+  </body>
+</html>

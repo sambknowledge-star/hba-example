@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout | Hiba Collection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-shell">
+        <a href="index.html" class="brand">Hiba Collection</a>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container checkout-page">
+        <div class="checkout-card">
+          <div class="checkout-header">
+            <div>
+              <p class="eyebrow">Checkout</p>
+              <h2>Confirm your order details</h2>
+            </div>
+          </div>
+          <section class="order-summary">
+            <h3>Order Summary</h3>
+            <div id="checkoutCartItems"></div>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <strong id="checkoutSubtotal">Rs 0</strong>
+            </div>
+            <div class="summary-row">
+              <span>Delivery</span>
+              <strong>Rs 120</strong>
+            </div>
+            <div class="summary-row total-row">
+              <span>Total</span>
+              <strong id="checkoutTotal">Rs 0</strong>
+            </div>
+          </section>
+          <section class="checkout-section">
+            <h3>Shipping details</h3>
+            <form id="checkoutPageForm">
+              <label>
+                Full name
+                <input type="text" name="customerName" placeholder="Your full name" required />
+              </label>
+              <label>
+                Email (optional)
+                <input type="email" name="customerEmail" placeholder="you@example.com" />
+              </label>
+              <label>
+                Phone number
+                <input type="tel" name="customerPhone" inputmode="numeric" placeholder="03XX XXXXXXX" required />
+                <span class="field-help">Example: 0300 1234567 or +923001234567</span>
+              </label>
+              <label>
+                Address number
+                <input type="text" name="customerAddressNumber" placeholder="House, flat, or unit number" required />
+              </label>
+              <label>
+                Shipping address
+                <textarea name="customerAddress" rows="4" placeholder="Street, city, pin code" required></textarea>
+              </label>
+              <label>
+                Order note
+                <textarea name="orderNote" rows="4" placeholder="Anything to tell the owner about this order?" required></textarea>
+              </label>
+              <div class="order-actions">
+                <button class="btn btn-secondary" id="cancelOrderButton" type="button">Cancel & Delete Order</button>
+                <button class="btn btn-primary" type="submit">Confirm Order</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <div class="modal" id="orderCompleteModal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="orderCompleteTitle">
+        <div class="order-message">
+          <h4 id="orderCompleteTitle">Thank you!</h4>
+          <p>Your order is completed.</p>
+          <div class="order-actions">
+            <a href="index.html" class="btn btn-primary">Back to Shop</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="checkout.js"></script>
+  </body>
+</html>
+
